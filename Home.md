@@ -73,5 +73,23 @@ If you enter "man" by itself, it will prompt for a argument. You can use "man ls
 
 
 ## My first set of commands: 
+cd .. - takes you up 1 directory from your current directory.
+ls -a - will give you the hidden directories. 
+sudo mkdir .linux - bypasses permissions and create a new directory.
+ls - a day to day basis command
+mkdir .linux - create hidden directory 
+
+## Echo, Grep, cat and creating files
+grep - used to search for specific patterns or content of text within a file
+echo - output a string of text you provide 
+
+echo "Hello World" > file.txt       Prints text onto that file
+grep "Hello" file.txt 
+
+
+<img width="436" height="74" alt="image" src="https://github.com/user-attachments/assets/d4e305b1-49dc-4a8a-9b84-27de1b8ec665" />
+
+
+">"This is an append character 
 
   
