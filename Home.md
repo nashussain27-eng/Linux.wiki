@@ -48,3 +48,30 @@ A command has 3 attributes:
 * The command itself e.g ls
 * The options that can be used with the command e.g. ls -a 
 * The arguments it can be used with. ls -a. 
+
+# The Manual Page 
+A page that tells you how to use a command. 
+It gives you the options and arguments for a command 
+The description of a command. 
+
+It comes in handy if you've never used a command before. 
+
+Ctrl+L - clears the terminal. 
+
+If you enter "man" by itself, it will prompt for a argument. You can use "man ls" and it will tell you everything about that command. 
+
+
+"ls -a" will show the hidden directories within your Linux file system. 
+
+
+<img width="677" height="389" alt="image" src="https://github.com/user-attachments/assets/613d8598-78b8-40ed-aa78-a87e988ba450" />
+
+"man man" is a command that will show you how to use the manual page. 
+
+
+<img width="830" height="594" alt="image" src="https://github.com/user-attachments/assets/0f6ee790-833e-4ac7-ac16-e4c30ea034bc" />
+
+
+## My first set of commands: 
+
+  
