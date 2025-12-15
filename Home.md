@@ -91,5 +91,69 @@ grep "Hello" file.txt
 
 
 ">"This is an append character 
+">>" Adds 2 lines to the txt file. 
 
+echo "Test" >> myfile.txt 
+
+
+<img width="385" height="121" alt="image" src="https://github.com/user-attachments/assets/9743510d-eb4b-474b-889d-3322b563c77c" />
+
+
+
+## Shell, Program and Binaries
+Linux commands are just instructions and you are communicating with computer's OS with something called the shell. Shell is a translator that takes our commands and makes the computer do what we want. 
+
+Shell is a special program and a common type of shell is Bash. Just like we have different languages, Linux has different shells in Unix.  
+
+Bash = Born again Shell
+
+echo $SHELL - This will display the path to the user's default login shell in Linux or Unix like operating system. This commands shows what shell you are using. 
+
+Binary is a program that is compiled. Compiled into a format that the computer can execute. 
+
+Shells and commands such as echo and grep are small programs written in a programming language. 
+
+
+## Programs and Binaries: 
+The commands that we write in Linux are small programs written in a programming language that are compiled in a format that the computers can execute. This is called a binary. 
+
+Binary: Compiled versions of programs that the computer can run directly. 
+
+Program: Written by developers to perform specific tasks such as the ls command. 
+
+The shell reads a program by searching or contain directories on the computer which are listed in something called the path environment variable. 
+
+When we run the ls command: $ls - it goes through the process of: 
+* Shell interpretation
+* Finding the program
+* Executing the program
+
+Once shell finds the ls program, it runs it and the ls program then lists the content of the current directory and displays them on the terminal. 
+
+Path environment variable tells the shell where it needs to search for these programs. 
+
+echo $PATH - Displays the current value of the PATH environment variable on Linux. When you run it, you will see a string of directories. 
+
+
+<img width="807" height="65" alt="image" src="https://github.com/user-attachments/assets/d0f79285-d18c-43aa-aa57-f72c9b201c66" />
+
+
+The Bin in the directories means binary. This is what happens behind the scenes. It looks for the binary in the path environment variable. You are giving instructions through the shell which helps interact with the computer using files and texts. 
+
+
+## Introduction to the Shell
+The shell is a user interface that provides access to the operating system. Essentially the layer between you and the operating system is what translates your commands into actions. 
+
+User> Shell > Kernel > Hardware
+
+There are variety of different shells that has its own purpose with its own features and capabilities. Here are a few examples: 
+* Bash Shell
+* Csh/Tsh
+* Ksh
+* Zsh
+* Fish
+
+The shell is very important for scripting and executing commands. 
+
+## 
   
