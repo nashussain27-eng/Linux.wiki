@@ -23,6 +23,11 @@ This is one of the most important tools in Linux. It is a command Line interface
 * Perform administrative tasks 
 * Gives you direct control of your system
 
+## What are commands: 
+Textual instruction that tells the OS what to do and they are directly entered into the terminal. 
+Commands a case senesitive so it is important to enter the exact command characters.
+They have various options and arguments that can modify thier behaviour. Every command has an instruction manual.  
+
 A shortcut to open the terminal on Ubuntu is Ctrl+Alt+T. Popular commands that are ran in the terminal are: 
 * pwd - prints you current location 
 * cd /path - changes the directory e.g. cd /home
@@ -33,3 +38,13 @@ A shortcut to open the terminal on Ubuntu is Ctrl+Alt+T. Popular commands that a
 * rmdir - remove directory 
 * touch - create a file e.g. touch hello.txt 
 * rm - remove file
+* cat - used to quickly read a file and output its contant to the standard output. 
+* mv - Move and rename files 
+* cp - command to copy file from the current directory to another directory. 
+* locate - use this command to locate a file just like the search command in Linux. 
+
+## Options and arguments (what are options and arguments): 
+A command has 3 attributes: 
+* The command itself e.g ls
+* The options that can be used with the command e.g. ls -a 
+* The arguments it can be used with. ls -a. 
