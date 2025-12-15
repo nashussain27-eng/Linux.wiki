@@ -155,5 +155,62 @@ There are variety of different shells that has its own purpose with its own feat
 
 The shell is very important for scripting and executing commands. 
 
-## 
-  
+## Other Shells
+echo $SHELL - shows what shell you are using which is the bash shell. Each shell offers unique features that better suit your needs. 
+
+cat /etc/shells - Shows the different shells you have installed and useful for locating the file path of shells. 
+
+
+<img width="350" height="316" alt="image" src="https://github.com/user-attachments/assets/c41735bb-5d6f-4bcc-8af4-089d10dbb6a7" />
+
+
+## Installing the Zsh shell 
+zsh is one of the most popular shells in linux as it has advanced features which includes powerful autocompletion, spelling correction and extensive customization options. 
+
+You are able to customize the shell you are using. Zsh is used by a lot of developers. 
+
+To install zsh shell, run the command: 
+sudo apt-get install zsh 
+apt-get    Manages packages we can use to install. 
+zsh - The program we want to use. The command is genuinly a binary. 
+
+## Setting ZSH to be a default shell 
+To set zsh to be default shell, run the command: 
+chsh -s /bin/zsh
+
+Once the command has been ran, you will need to restart the terminal session 
+
+## Debugging - Changing shell to ZSH permanently. 
+chsh -s /usr/bin/zsh 
+Then reboot the machine. 
+
+To find the path, run: 
+cat /etc/shells
+
+
+# Intro to the Linux File system 
+Linux file system is a hierarchical structure starting from the root directory. 
+
+All directories start with a forward slash / 
+
+/ represents the root directory
+
+/home is where the user lives. 
+contains personal directories for each user. 
+
+Linux tracks everything as a file including devices and processes. 
+
+## Linux file system directories
+Root directory is a top level directory in a linux file system 
+
+cd / - takes you back to the root directory 
+
+"bin" directory - contains binary containable with common commands like "ls, tp, mv, pwd" They are all present within the binary directory. 
+
+boot contains files relating to the booting process including the link kernel. 
+
+dev holds device file (special files) - Special files that represent devices attached to the system like disks and terminals. 
+
+etc directory contains shell scripts and containment files such as cd, bin and cd. 
+
+cd home - home are where the directory of users are present.   
