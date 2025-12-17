@@ -331,12 +331,19 @@ This will first take you into command mode. You will be able to move around the 
 
 it is also used to create scripts  
 vim example.txt 	takes you into command mode first 
+
 I - Press I key to insert and edit text 
+
 V - Used for selecting text in a visual format 
+
 ESC - Go back in command mode 
+
 :wq - quits and saves 
+
 :wq! - force quit and save 
+
 :q - exits text editor but does not save 
+
 :q - forces quit 
 
 
