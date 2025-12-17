@@ -376,4 +376,30 @@ Ctrl+R	Redo
 
 Practice these command to increase practivity with Vim. 
 
+## Sudo command 
+Sudo super user do 
+Command that allows a permitted user to execute a command as a super user. Superuser just means root user. It gives yourself elevated privileges to run commands the root user can only do.  
+
+sudo apt-get update	updates packages 
+
+Some vim and etc file requires privileges when editing such as vim /etc/hosts
+Some packages will als require permission to update or install package. 
+
+!!then tab to go back previous command 
+
+
+## The root user +  A very dangerous command
+Some points you may need to switch to the root user to perform multiple administrative tasks.
+ 
+sudo su - ideal if you want to run multiple commands that require superuser permissions
+super su will put you in the root command which can be very risky when entering commands 
+
+rm rf/ - removes everything including your files in the OS
+
+whoami - Shows which user you are. 
+
+sudo tail /var/log/auth.log
+sudo /var/log - shows the last 10 times you have used sudo 
+
+
  
