@@ -346,6 +346,34 @@ ESC - Go back in command mode
 
 :q - forces quit 
 
+## VIM Navigation 
+vim shortcuts in command mode (all commands are stored in etc): 
+o	moves to beginning 
 
+star	moves to the end of the line 
+
+w	1 word forward
+ 
+b	1 word backward 
+
+:1	takes you to line 1
+
+:2	takes you to line 2
+
+:3	takes you to line 3
+
+/example	search for specific word
+ 
+n or N for multiple occurences of words.
+ 
+Y	Copy
+
+P	Paste
+
+U	Undo
+
+Ctrl+R	Redo
+
+Practice these command to increase practivity with Vim. 
 
  
