@@ -399,6 +399,7 @@ rm rf/ - removes everything including your files in the OS
 whoami - Shows which user you are. 
 
 sudo tail /var/log/auth.log
+
 sudo /var/log - shows the last 10 times you have used sudo 
 
 
