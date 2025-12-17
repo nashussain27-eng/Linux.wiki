@@ -214,3 +214,131 @@ dev holds device file (special files) - Special files that represent devices att
 etc directory contains shell scripts and containment files such as cd, bin and cd. 
 
 cd home - home are where the directory of users are present.   
+
+
+## Touch and echo commands - Creating files 
+
+touch is primaily used to create empty files
+e.g.   touch myfile.txt 
+
+cat myfile.txt   Prints the contents of myfile.txt 
+
+ls -l   gives details about the timestamp and file permissions. 
+
+echo - display line of text or string that is passed as an argument
+
+echo "Hello World" > myfile.txt 
+If the file does not exit, it will be created but if it is created, it will be overwritten over its contents. 
+
+touch command - create empty files and edit their timestamps
+echo command - display text and write files 
+
+
+## "cat" Command 
+cat command is one of the most frequently used commands. It reads data from thier files and outputs thier contents.
+
+Can use the "cat" command to combine multiple files to one. 
+
+echo "This is the second file" > myfile2.txt 
+
+cat myfile.txt myfile2.txt > combined.txt 
+The command above combines the txt files into the combined.txt 
+
+Ctrl+D will take you back to the terminal. 
+
+
+## "head" and "tail" command 
+Useful for viewing the beginning and end of files 
+
+head multiline.txt         Shows the first 10 lines
+head -n 5 multiline.txt    Displays the first 5 lines 
+tail multiline.txt         Shows the first 10 lines 
+tail -n 3 multiline.txt    Shows the last 3 lines 
+
+head -n 10 | tail -n 5 
+This command will print lines 6 to 10 - it can be useful when reading log files or a large file. 
+
+
+## File management - "cp" command 
+cp - copy 
+mv - move 
+rm - remove 
+
+cp multiline.txt multiline_copy.txt     Creates the duplicate of multiline to multiline_copy     This command does not copy directories 
+cp -r   Copy a directory 
+mkdir - Make a directory 
+
+ls -l - shows the directories in your file system, anything that begins witha "d". 
+
+
+<img width="701" height="399" alt="image" src="https://github.com/user-attachments/assets/4fe8e2d6-33e3-48c5-9997-75984f638cb6" />
+
+
+cp -r : copies directories, the -r represents directories 
+cp -r my_directory my_directory_copy 
+
+
+## File management - "mv" and "rm" commands
+mv - move command can be used to move files or rename directories. 
+mv multiline_copy.txt multiline_backup.txt    This will rename the directory 
+mv multiline_backup.txt my_directory    This copies the text file to the directory. 
+
+Can use the "ls" command to confirm this. Simply run: 
+ls my_directory
+
+rm multiline_backup.txt    Deletes the txt file  
+rm -r my_directory         Removes the directory 
+
+
+cp, mv and rm are commonly used commands as they are fundamentally used to manage files. 
+
+
+## Directories - mkdir, rmdir and rm-r 
+mkdir
+rmdir
+rm -r 
+These are also commonly used commands when working with directories. 
+
+Use "ls -l" to verify the directory has been made. 
+
+mkdir -p project/src/components     This will create nested directories. The -p stands for parent. If you ran mkdir on its own, it will not work. 
+
+ls -r project   Lists the directories within project. 
+
+rmdir - remove directory, can only be used to remove empty directories. 
+run command: rmdir projects/src/components     Use ls-r to verify this
+
+rm -r : will remove the directory and all of its contents. 
+e.g rm -r project 
+
+## Dealing with spaces in folder names
+It is important how you manage folders and files with names. 
+For example, if you run: mkdir my project  | it will create 2 folders. 
+
+However, if you run: mkdir "My Project" | it will make the directory with spaces. 
+mkdir my\project\2 will also make the directories with spaces. 
+
+Same rule applies when changing into a directory with spaces: 
+cd "My Project" 
+cd My\Project\2 
+
+
+## Vim Text editor 
+Vim is a popular and powerful text editor used for its efficiency and extensive feature set.
+ 
+Run command: vim example.txt
+This will first take you into command mode. You will be able to move around the file and perform various operations such as deleting text or hopping lines. 
+
+it is also used to create scripts  
+vim example.txt 	takes you into command mode first 
+I - Press I key to insert and edit text 
+V - Used for selecting text in a visual format 
+ESC - Go back in command mode 
+:wq - quits and saves 
+:wq! - force quit and save 
+:q - exits text editor but does not save 
+:q - forces quit 
+
+
+
+ 
