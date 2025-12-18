@@ -481,3 +481,73 @@ sudo user -aG admin newuser
 
 creates admin group and adds newuser in there
 
+
+
+## Introduction to file permissions 
+Run "ls -l" gives information about directories wihin your linux file system. 
+
+rwx stands for read, write and execute. 
+
+Read - View the file contents
+Write - Modify the file content
+Execute - Run the file as a program 
+
+Permissions are assigned to 3 categories: 
+User category - owner of the file 
+Group category - group of users with similar permissions
+Other category - Represents everyone else 
+
+Properly managing file permissions is crucial for maintaining security and order on your system. 
+
+
+## Binary, Octal and String representation
+RWX can be represented in different formats which can be binary, octal and string representation. 
+
+Binary format is basically where permissions use representaions as binary digits. 
+
+Binary is a set of digits that are 0 and 1 that have base. 
+Octal - compact representations using numbers 
+
+
+<img width="1400" height="700" alt="image" src="https://github.com/user-attachments/assets/1cee32f5-b747-4a44-a50b-9e6f1845c6ac" />
+
+
+1 means you have give it a permission, 0 means that there are no permissions. 
+
+Imaginary numbers are 4:2:1
+
+rwx - user 
+rw_ - group 
+r_w - others
+
+Read      Write      Execute
+  4         2           1
+  0         0           0      No permissions
+
+
+### Octal (Chmod) calculator... Built by CoderCo
+There are online tools that can convert permissions for you. It sets the octal notation and the string representations. 
+
+For example;
+
+     7        4        4
+   Owner    Group    Public 
+    rwx      r_ _     r _ _
+
+Practice the chmod calculator by running the ls -l command. 
+
+
+## Chmod Command : Symbolic and numeric 
+The chmod command allows us to change the permission of a file or directory. 
+
+Symbolic file permissions - Use these letters, rwx to represent the permissions for the users, groups and others. 
+
+chmod allows you to modify the permissions. 
+
+example.txt   rw_rw_r__
+We want to give example.txt execute permissions. 
+run command: chmod u+x,g+r,o-w example.txt
+example.txt is now rwxr_x___
+
+When creating scripts such as; vim set_permissions.sh   
+Scripts are basically executable files that can be read as a program. 
