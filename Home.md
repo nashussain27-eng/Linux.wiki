@@ -403,4 +403,81 @@ sudo tail /var/log/auth.log
 sudo /var/log - shows the last 10 times you have used sudo 
 
 
+## Users 
+sudo useradd newuser  creates a new user 
+sudo passwd newuser   sets password for new user
+
+su stands for substitute user 
+su -newuser   swaps over to new user 
+
+Use whoami to veriy that you logged into the new user 
+Sudo command will not work when you have logged into the newuser 
+
+To add newuser to the sudo group, run command: 
+sudo usermod -aG sudo newuser
+
+sudo ls /root   lists the content of the root directory 
+
+To delete a user, run the command: sudo deluser 
+sudo deluser newuser sudo   : removes user from sudo group
+
+Managing users and thier priviledges is a crucial part of system administration 
+
+This makes sure only administrative tasks are performed by authorised users. 
+
+
+## Groups
+cat /etc/group - displays all the groups available 
+sudo groupadd devops     Creates a new group called devops
+sudo usermod -aG devops newuser      Adds newuser to devops. 
+
+
+The command "groups" will show what group the user is in. 
+
+sudo gpasswd -d newuser devops      This command removes newuser from the devops group.
+
+sudo groupdel devops    Deletes the devops group
+run "grep devops /etc/group" to verify the devops group has been deleted.
+can run "cat etc/group" too. 
  
+grep root /etc/group 
+sudo groupadd admin
+
+sudo usermod -aG admin newuser     adds newuser to the admin group 
+Can use groups to verify it has been added to the group. 
+
+group management is crucial for controlling user permissions and organising access within your system. 
+
+ -aG= append to group 
+
+devops 	Target Group	Group the user is being added to
+newuser Target User 	name of the user whose account is being modified 
+
+command "groups" will show what group the user is in 
+
+sudo gpasswd -d newuser devop	removes newuser from devops group
+
+gpasswd -utility to manage administrative tasks such as adding or removing members 
+
+-d - the option that tells gpasswd t remove a member from the group
+
+newuser - name of the user the account is being removed from 
+
+devops - group from which the user is being removed from
+
+sudo groupdel devops	deletes the devops group from cat /etc/group
+
+grep devops /etc/groups - to verify that devops group has been deleted
+
+grep root /etc/group
+
+grep stands global regular expression print - prints lines where the pattern is found 
+
+root is the search pattern
+
+/etc/group is the target file 
+
+sudo user -aG admin newuser
+
+creates admin group and adds newuser in there
+
