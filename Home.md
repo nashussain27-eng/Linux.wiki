@@ -551,3 +551,114 @@ example.txt is now rwxr_x___
 
 When creating scripts such as; vim set_permissions.sh   
 Scripts are basically executable files that can be read as a program. 
+
+The Script:
+#!/bin/bash
+# Change the permissions of example.txt to be executable by the user 
+chmod u-x example.txt 
+echo "Permissions changed for example.txt" 
+
+Once the script has been created, run command:
+chmod +x set_permissions,sh 
+This will give it the executable permission in user, group and others. 
+
+Then run: ./set_permissions.sh
+
+Can also change the command to remove executable by vim in to the file and change it to: 
+chmod u-x example.txt 
+
+The #!/bin/bash is non-comment line that appears at very first line of the executable script
+The #! are the magic numbers that identify the line as a shebang, 
+The /bin/bash	absolute path to the bash shell executable. 
+
+when you execute the .\set_permissions.sh script, the kernel see the shebang line #!/bin/bash
+if shebang is not ran on the script file, OS would not know its a shell script and will run it as a standard executable program that will result in an error.
+bash executes the commands in the script one by one. 
+
+
+
+## Grouping permissions using symbolic operations
+Using the equal operator
+chmod ug=rw,o=r myfile.txt
+
+## Changing file/dir ownership for users/groups!
+There are owners and groups. 
+
+chwon - changes the owner 
+chgrp - changes the group
+
+Useful for managing access and modifying who can access files and directories. 
+
+sudo chown newuser example.txt - changes the owner of example.txt 
+sudo chgrp admin2 example.txt 
+
+Can run ls -l to verify the owner and group of the file has been changed. 
+
+sudo chown ubuntu:admin2 example.txt
+
+
+<img width="719" height="489" alt="image" src="https://github.com/user-attachments/assets/83967b07-cc54-4792-9867-02bc41da82bd" />
+
+
+
+touch my_directory_copy/hello.txt 
+The command touch my_directory_copy/hello.txt is used to create a new, empty file or to update the timestamps of an existing one. 
+
+
+<img width="673" height="152" alt="image" src="https://github.com/user-attachments/assets/d7e962c8-82c0-49ec-86fd-d8ab322ee519" />
+
+
+sudo chown -R newuser:admin2 my_directory_copy   -    This command will change the ownership of a directory and everything inside it in one go. 
+The most important part of this command is -R which stands for recursive and it tells the command that it is a directory we are changing the permissions for. 
+
+## Introduction to standard streams
+Data redirection
+
+Understanding data streams is crucial for handling input and output effectively. 
+
+Standard input - stream that provides input to commands e.g. typing something into your keyboard is past into the running program. 
+
+stdin command is actively being used whenever you type. 
+stdout - stream where commands send the output. This is displayed in the terminal screen. 
+
+
+<img width="266" height="189" alt="image" src="https://github.com/user-attachments/assets/02c1e155-92fe-477d-a648-90a5f1f0f1cf" />
+
+
+
+When you run ls to list directory contents, results are shown in the terminal by a standard out. 
+run ls - prints it out in your screen on the terminal. 
+
+stdin, stdout and stderr control how input and output are handled in scripts and commands. 
+
+
+## Standard input, output and error streams
+The "cat" command reads input from standard in. 
+Ctrl+D will end the input. 
+Cat outputs what you have just typed. 
+
+echo "This is a test file" > input.txt 
+When you run this command, you'll notice you don't get any output but that is because the contents have been directed to input.txt using the > (append) command. 
+
+cat < input.txt   -   Takes the input from the txt file. 
+
+Standard output is a stream where a program writes its output data e.g: 
+echo "This is a test file"    -   Uses the terminal as output
+
+echo "This is a test file" > output.txt
+This command directs the standard out to output.txt and this is a process known as redirection. 
+
+echo "this is a test file2" >> output.txt
+
+Standard error (stderr) - The stream where a program writes its error messages by default. Standard error is also the terminal screen. 
+If you run the command: 
+ls nonexistent
+It will show an error message which is printed out on the terminal screen. 
+
+ls nonexistent 2 > error.txt 
+ls nonexistent mydirectory copy &> all_output txt
+ls nonexistent 2 > /dev/null - command that is discarding the error message from ls. 
+
+
+/dev/null - a device driver that follows 2 specific rules. Anything you send to /dev/null is immediately discarded. If you try to read from /dev/null, it returns nothing. 
+ 
