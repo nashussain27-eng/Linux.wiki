@@ -661,4 +661,129 @@ ls nonexistent 2 > /dev/null - command that is discarding the error message from
 
 
 /dev/null - a device driver that follows 2 specific rules. Anything you send to /dev/null is immediately discarded. If you try to read from /dev/null, it returns nothing. 
+
+
+## Environment Variables 
+Variables that are set in the environment and affect the behaviour of processes on your system. Manage and customize system effectively. 
+
+They store configurations settings and important system information. Here are a few examples: 
+* $PATH - gives the search path for commands
+* $EDITOR - gives default file editor 
+* $HOME - gives path to home directory
+* $HOSTNAME - gives name of the host
+* $USER - gives user path for command
+* $UID - gives user ID of current user
+* $PWD - gives the path of present working directory
+* $LANG - gives the defult system language
+
+Can be used for scripts to control behaviours 
+
+$PATH looks for executable files. 
+
+Path - Directories where the system looks for executables
+Home - The current user's home directory 
+User -The current user's username 
+Shell - The shell program in use 
+
+Temporary settings: 
+export NAME = value 
+export NAME = value
+#export JAVA_HOME = /usr/bin/java
+echo $JAVA_HOME
+
+Temporarily sets variable.
+
+.zshrc and bashrc file. Bash and Zsh are configuration files located in the home directory. 
+Bash is used for configuring the interactive bash shell while Zsh is used for customising the Zsh interactive shell. 
+
+Bash Usage: 
+* Setting aliases and environment variables 
+* Defining functions
+* Configuring the shell prompt 
+
+Zsh Usage: 
+* Defining aliases 
+* Setting environment variables
+* Configuring the prompt
+
+You get to customize your work environment and streamline your workflow. 
+
+
+## Environment variable in the terminal, dynamic values that effect the way processes behave ona system. 
+Used to store information such as user preferences, system paths and configuration settings. 
+
+printenv or env
+echo $HOME
+
+export MY_VAR="Hello World"
+echo $MY_VAR
+
+To set permanately: 
+vim .zshrc 
+export MY_VAR="Hello World"
+esc + !wq which force saves it. 
+Source .zshrc 
+
+echo $MY_VAR - To verify it has been sent. 
+
+To add a new directory to the setup directories: 
+export PATH=$PATH:/home/vboxuser
+
+You can create any script in home/vboxuser as a program. 
+
+Environment variables are often using scripts to make them more flexible. 
+
+Create script: 
+vim greet.sh 
+#!/bin/bash 
+# A simple script to greet the user
+echo "Hello, $USER! Welcome to $HOSTNAME."
+
+Now we want to give it the executable permission. To run the executable permission: 
+* chmod +x greet.sh
+* ./greet.sh
+
+greet.sh - because we have added home/vboxuser to the path environment, we can type greet.sh on its own as it recognises it as a program. 
+
+We can also configure it to not include sh. The idea is to change scripts into binary that the linux files understands as we have /home/vboxuser to the path where it looks for binaries.  
+
+## Aliases - The command short-cutter 
+Aliases are shortcuts that allow you to create custom commands. Useful for simplifying long commands or commands that you use frequently. 
+
+As a devops engineer, there are multiple commands that you are going to use frequently, it might used for git, docker or kubernetes. 
+
+By using aliases, it simplifies the use of long commmands. 
+
+To view the current aliases, type: alias
+
+
+<img width="519" height="149" alt="image" src="https://github.com/user-attachments/assets/a5e63d58-12b8-4c3c-8d05-6a3d7d06adb8" />
+
+
+Creating an example of alias, run command: 
+alias hello = 'echo "Hello World"'
+
+To make the alias permanent: 
+vim .zshrc
+alias Hello = 'echo "Hello World"'
+press esc wq! then source .zshrc 
+Exit the terminal to refresh the session. 
+
+Aliases can also be used in scripts but you need to enable alias expansion which is usually disabled by default in non-interactive shells. 
+
+My Alias: 
+alias l='ls -l'
+alias rd='rmdir'
+
+
+## Linux CLI shortcuts
+Saves time and makes workflow smoother
+
+If you run the 'history' command, it will show the history of the commands you have used in the current session. 
+
+Ctrl+D - Reverse searches through commands. You can keep pressing the button untill you've found the command you were looking for. 
+Ctrl+J - Insert the command into CMD rather than executing the command. 
+
+
+
  
