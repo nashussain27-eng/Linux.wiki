@@ -1,9 +1,15 @@
 ## Level 1 
 
+ran command as instructed: ssh bandit0@bandit.labs.overthewire.org -p 2220
+Password was: bandit0
+
 
 <img width="828" height="595" alt="image" src="https://github.com/user-attachments/assets/b4b1fd4e-4e6e-46df-bee4-8adbd184bf3e" />
 
 
+
+ran the "ls" and the "ls -l" to find out what permission the readme file is under. 
+Then I ran "cat readme" and it outputted the password. 
 
 
 <img width="820" height="404" alt="image" src="https://github.com/user-attachments/assets/b5be4ace-a9a1-42bb-b9f5-3d688dd96b77" />
