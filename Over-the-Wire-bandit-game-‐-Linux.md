@@ -91,7 +91,6 @@ Ran "ls" again and seen multiple files beginning with "maybehere".
 I then used the "find ." to search for the file based off the requirements. Once I found the file, I ran "cat" to print the outputs of that file. 
 
 
-<img width="793" height="423" alt="image" src="https://github.com/user-attachments/assets/2b3d972a-80da-4fe6-8150-f4854a1ebc57" />
 
 
 
