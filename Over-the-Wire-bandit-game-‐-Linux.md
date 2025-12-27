@@ -225,24 +225,35 @@ https://www.youtube.com/watch?v=dC-YYMwL6rk
 
 ## Level 16-17
 
+To solve Bandit Level 16, you use nmap to scan a range of ports (31000 to 32000) to find which ones are running SSL services, then use openssl s_client to connect to the correct port and submit the current password, which triggers the server to return a private SSH key for Level 17.
+
 
 <img width="692" height="339" alt="image" src="https://github.com/user-attachments/assets/814f33cd-e248-4cd3-ab93-bb830b39584e" />
 
+
+You can use nmap -A to perform aggressive service detection on the open ports you discovered, identifying that port 31790 is the correct SSL/TLS service because it specifically prompts you to "enter the correct current password".
 
 
 
 <img width="1147" height="684" alt="image" src="https://github.com/user-attachments/assets/40402132-90b3-4071-9e93-b9a93d134e9e" />
 
 
+You can use the openssl s_client command to establish a secure, encrypted connection to a service running on localhost:31790. The -connect flag specifies the destination host and port, while the -ign_eof (ignore end-of-file) flag is crucial because it keeps the connection open after you send the password, ensuring you stay connected long enough to receive the RSA private key sent back by the server. This command is necessary because the target port was identified in your previous scan as an SSL/TLS service that standard networking tools cannot communicate with directly.
+
+
 
 <img width="724" height="54" alt="image" src="https://github.com/user-attachments/assets/cfac31ed-caae-4f82-9272-93c30e98e0a4" />
 
+
+I entered the password on the current level and it gave me a private key to move onto the next level. 
 
 
 
 <img width="667" height="690" alt="image" src="https://github.com/user-attachments/assets/0ee7f32a-445e-4798-b60a-c9cc677f0cb5" />
 
 
+
+I created a file in my local machine called "sshkey.private2" then ran it when entering into bandit level 17.
 
 
 <img width="797" height="209" alt="image" src="https://github.com/user-attachments/assets/4233ee9f-98e4-4280-a4af-c8d6c935d793" />
