@@ -21,7 +21,7 @@ Then I ran "cat readme" and it outputted the password.
 
 
 ## Level 2
-
+ran the "cat ./-" command.
 
 <img width="819" height="73" alt="image" src="https://github.com/user-attachments/assets/24671fda-3f45-4277-8407-0b1531ae57a6" />
 
@@ -29,9 +29,14 @@ Then I ran "cat readme" and it outputted the password.
 
 ## Level 2-3
 
+First ran the ls command.
 
 
 <img width="309" height="55" alt="image" src="https://github.com/user-attachments/assets/7c430ed5-4f3b-46e9-8a63-22206b0d6d88" />
+
+
+
+Seen the file has -- in there so I ran the following command: cat "./--spaces in this filename--". It then outputted the password. 
 
 
 
@@ -42,6 +47,12 @@ Then I ran "cat readme" and it outputted the password.
 
 ## Level 3-4
 
+Ran ls -l and had noticed that "inhere" was a directory. 
+ran "cd inhere/" to enter the directory 
+ran ls and nothing appeared. 
+Referred back to the question and mentioned there was a hidden file so I ran "ls -a"
+Then it outputted the hidden file. I ran the command "cat ...Hiding-From-You" which then gave me the password
+
 
 <img width="552" height="140" alt="image" src="https://github.com/user-attachments/assets/5ab0a9bc-7890-4174-9156-160843737658" />
 
@@ -51,11 +62,33 @@ Then I ran "cat readme" and it outputted the password.
 ## Level 4-5
 
 
+ran "ls" first and seen the bandit server had the directory "inhere". 
+
+
+I then ran "cd inhere/" to enter the directory. When gaining entry, I ran the ls command which then gave a list of the files within that directory. 
+Seem multiple files beginning within "-file0". 
+So I then ran "cat ./file0". I seem file07 was human readable so I generated the output of the file using the cat command: 
+cat ./-file07
+
+
+
 <img width="488" height="491" alt="image" src="https://github.com/user-attachments/assets/c6bc87f4-7d84-4bc4-83cd-d439c66314ea" />
 
 
 
 ## Level 5-6 
+
+
+The question in the level was: The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties:
+* human-readable
+* 1033 bytes in size
+* not executable
+
+
+First ran the "ls" command. Then inputted cd inhere/ to enter the directory. 
+Ran "ls" again and seen multiple files beginning with "maybehere". 
+
+I then used the "find ." to search for the file based off the requirements. Once I found the file, I ran "cat" to print the outputs of that file. 
 
 
 <img width="793" height="423" alt="image" src="https://github.com/user-attachments/assets/2b3d972a-80da-4fe6-8150-f4854a1ebc57" />
@@ -74,6 +107,9 @@ Then I ran "cat readme" and it outputted the password.
 
 ## Level 7-8
 
+To solve Bandit Level 7, you use the grep command to search the file data.txt for the word "millionth," which immediately reveals the password located on that same line.
+
+
 
 <img width="513" height="125" alt="image" src="https://github.com/user-attachments/assets/be01b1e7-22f7-4555-934f-151dbb7e69ba" />
 
@@ -81,12 +117,22 @@ Then I ran "cat readme" and it outputted the password.
 
 ## Level 8-9
 
+To solve Bandit Level 8, you pipe the contents of data.txt through the sort command and then use uniq -u to filter out all repeated lines, leaving only the single unique line that contains the password.
+
+The uniq command is a bit "lazy"—it only compares a line to the one immediately following it, meaning it only detects duplicate lines if they are right next to each other.
+
+
+By using sort first, you rearrange the file so that all identical lines are grouped together in a block, which allows uniq -u to successfully identify and remove them all, leaving only the one line that occurs exactly once.
+
+
 
 <img width="460" height="128" alt="image" src="https://github.com/user-attachments/assets/635aab3c-7668-4111-a49e-7677ea0c9d71" />
 
 
 
 ## Level 9-10
+To solve Bandit Level 9, you use the strings command to extract human-readable text from the binary file data.txt and pipe it into grep "==" to find the specific line containing the password.
+
 
 
 <img width="531" height="180" alt="image" src="https://github.com/user-attachments/assets/4e050c90-522f-47b7-92a0-8b290d5482a8" />
@@ -94,6 +140,7 @@ Then I ran "cat readme" and it outputted the password.
 
 
 ## Level 10-11
+To solve Bandit Level 10, you use the base64 -d command to decode the Base64-encoded string stored in data.txt, which prints the plain-text password to the terminal.
 
 
 <img width="612" height="266" alt="image" src="https://github.com/user-attachments/assets/f0155197-d2da-4cab-86da-62041376d1ea" />
@@ -101,6 +148,7 @@ Then I ran "cat readme" and it outputted the password.
 
 
 ## Level 11-12 
+To solve Bandit Level 11, you pipe the contents of data.txt into the tr command to perform a ROT13 Caesar cipher shift, which rotates every character 13 places in the alphabet to reveal the decoded password.
 
 
 <img width="815" height="153" alt="image" src="https://github.com/user-attachments/assets/43d699c9-ddad-423f-a136-2fe2086ea4b5" />
@@ -148,6 +196,7 @@ https://www.youtube.com/watch?v=n4tROT45ipU
 
 
 ## Level 14-15
+To solve Bandit Level 14, you retrieve the current password from /etc/bandit_pass/bandit14 and submit it to the local server on port 30000 using the nc (netcat) command, which returns the password for Level 15.
 
 
 
@@ -157,6 +206,9 @@ https://www.youtube.com/watch?v=n4tROT45ipU
 
 
 ## Level 15-16
+To solve Bandit Level 15, you use the openssl s_client command to establish an encrypted SSL connection to the local server on port 30001. Because the server requires SSL/TLS encryption, standard tools like nc (netcat) used in previous levels would fail to communicate. Once the secure handshake is complete and the connection is established, you submit the password for Level 14, which prompts the server to return the password for Level 16.
+
+
 
 
 <img width="844" height="599" alt="image" src="https://github.com/user-attachments/assets/bfa62b75-657d-4908-8c4f-f05e9d734303" />
@@ -201,12 +253,18 @@ https://www.youtube.com/watch?v=dC-YYMwL6rk
 
 ## Level 17-18
 
+To solve Bandit Level 17, you use the diff command to compare two files, passwords.new and passwords.old, which identifies the only line of text that has been changed between the two versions. The output displays the unique string preceded by a < or > symbol, indicating which file the specific line belongs to, effectively revealing the new password for Level 18.
+
+
 
 <img width="555" height="311" alt="image" src="https://github.com/user-attachments/assets/ac040116-e4ae-4499-b944-280e50ed57ba" />
 
 
 
 ## Level 18-19 
+
+To solve Bandit Level 18, you must bypass a .bashrc file that has been modified to kick you off the server immediately upon login. Instead of attempting a standard interactive session, you append a command—specifically cat readme—directly to your SSH login string. This forces the server to execute that single command and display the contents of the readme file (which contains the password for Level 19) before the login script has a chance to terminate your connection.
+
 
 
 <img width="847" height="700" alt="image" src="https://github.com/user-attachments/assets/1288ad9b-0d31-4232-8954-e4c267446096" />
@@ -215,6 +273,8 @@ https://www.youtube.com/watch?v=dC-YYMwL6rk
 
 ## Level 19-20
 
+To solve Bandit Level 19, you utilize a setuid binary named bandit20-do, which is designed to execute commands with the privileges of the bandit20 user. By running the command ./bandit20-do cat /etc/bandit_pass/bandit20, you essentially "borrow" the permissions of the next level's user to read a protected password file that your current account normally cannot access. This demonstrates a common privilege escalation vector where a misconfigured or specifically designed executable allows a lower-privileged user to perform actions as a higher-privileged one.
+
 
 
 <img width="1134" height="390" alt="image" src="https://github.com/user-attachments/assets/17c60e6c-0a5c-447e-9508-de714556e841" />
@@ -222,6 +282,9 @@ https://www.youtube.com/watch?v=dC-YYMwL6rk
 
 
 ## Level 20-21
+
+To solve Bandit Level 20, you must establish a connection between two separate terminal sessions to exchange passwords using a provided setuid binary called suconnect. In the first terminal, you use nc -lvp 9999 to set up a listener on port 9999. In the second terminal, you execute ./suconnect 9999, which connects to your listener; once you send the current password for Level 20 through the netcat session, the binary validates it and transmits the password for Level 21 back to the listener.
+
 
 
 
