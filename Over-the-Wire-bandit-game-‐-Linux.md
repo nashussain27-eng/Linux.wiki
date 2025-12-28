@@ -100,6 +100,21 @@ I then used the "find ." to search for the file based off the requirements. Once
 
 
 ## Level 6-7
+This is the hint for bandit level 6. 
+
+
+
+<img width="756" height="363" alt="image" src="https://github.com/user-attachments/assets/575a1e98-17fd-4260-ae59-5371de620a53" />
+
+
+
+To solve Bandit Level 6, I used the find command to search the entire root directory (/) for a specific file that matches three distinct criteria: it is exactly 33 bytes in size (-size 33c), belongs to the group bandit6 (-group bandit6), and is owned by the user bandit7 (-user bandit7). By adding 2>/dev/null to the end of the command, I suppressed all "Permission denied" errors, allowing me to easily spot the correct file path at /var/lib/dpkg/info/bandit7.password. Finally, I used the cat command on that path to read the file and reveal the password for the next level.
+
+
+<img width="776" height="244" alt="image" src="https://github.com/user-attachments/assets/4c5e246f-1630-4204-a7f2-6449489e34bf" />
+
+
+
 
 
 
