@@ -186,7 +186,7 @@ When I entered bandit level 13, I had ran the "ls" command and seen a file calle
 <img width="679" height="667" alt="image" src="https://github.com/user-attachments/assets/889c2089-8984-487b-ad60-4261dfa71cfa" />
 
 
-I created a file where I can store the private key. To create it, I used the echo command, copied and pasted the private key then redirected it to sshkey.private/ As you can see on the next 2 screenshots, I ran ls and cat to confirm the file has been created with the private key stored in there. 
+I created a file where I can store the private key on the local machine. To create it, I used the echo command, copied and pasted the private key then redirected it to sshkey.private/ As you can see on the next 2 screenshots, I ran ls and cat to confirm the file has been created with the private key stored in there. 
 
 
 
