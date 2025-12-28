@@ -156,18 +156,31 @@ To solve Bandit Level 11, you pipe the contents of data.txt into the tr command 
 
 ## Level 12-13
 
+In Bandit Level 12, I begin by creating a workspace in the /tmp directory using mkdir /tmp/level12 because you do not have write permissions in your home directory to perform the complex file extractions required for this level. After copying the original data.txt file into this new folder with the cp command and switching into that directory using cd, it prepared me to start the repetitive process of decompressing the file. This initial setup is vital because the level involves multiple layers of compression (gzip, bzip2, and tar) that require you to rename and modify files frequently.
+
+
 
 <img width="472" height="198" alt="image" src="https://github.com/user-attachments/assets/fd2482dd-c0f5-4e2c-865b-854ed7182a96" />
 
+
+Now that I have copied the "data.txt to a the tmp folder, I can start performing the recursive decompression process. Using file command to identify the compression type of the data and then applying the corresponding tool to unpack it.
+I will first use xxd -r to convert the hexdump back into a binary file, then repeatedly rename files with the correct extensions—such as .gz for gzip and .bz2 for bzip2—so that decompression utilities like gzip -d and bzip2 -d can process them. This "Russian Nesting Doll" approach is necessary because the password is buried under multiple layers of different archive formats that must be stripped away one by one.
 
 
 
 <img width="827" height="551" alt="image" src="https://github.com/user-attachments/assets/3e26b17d-3d19-485a-b5c5-11fc8233e5c0" />
 
 
+Continuing the repetitive cycle of identifying and extracting multiple layers of archive files to reach the password. I used the file command to discover that the current data is a POSIX tar archive, prompting you to rename it with a .tar extension and extract it using tar xf.
+As I am stripping away these layers, I executed the rm command to delete the intermediate archive files keeping the /tmp/level12 workspace clean as you navigate through several more rounds of tar and bzip2 decompression to eventually find the flat text file containing the password.
+
+
 
 
 <img width="571" height="538" alt="image" src="https://github.com/user-attachments/assets/7d5f3961-5ac8-4f1e-a460-1c2d04564042" />
+
+
+In this final step of Bandit Level 12, I finally stripped away the last layer of the "compression onion" to reveal the password. After decompressing another POSIX tar archive and identifying the resulting file as gzip compressed data, I renamed it with a .gz extension and ran gzip -d one last time. This yielded a file named data, which the file command confirmed was finally ASCII text; I then used cat data to output the cleartext password for Level 13.
 
 
 
