@@ -157,6 +157,10 @@ To solve Bandit Level 11, you pipe the contents of data.txt into the tr command 
 ## Level 12-13
 
 
+<img width="472" height="198" alt="image" src="https://github.com/user-attachments/assets/fd2482dd-c0f5-4e2c-865b-854ed7182a96" />
+
+
+
 
 <img width="827" height="551" alt="image" src="https://github.com/user-attachments/assets/3e26b17d-3d19-485a-b5c5-11fc8233e5c0" />
 
