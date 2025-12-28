@@ -179,9 +179,14 @@ https://www.youtube.com/watch?v=n4tROT45ipU
 
 ## Level 13-14
 
+When I entered bandit level 13, I had ran the "ls" command and seen a file called "sshkey.private" I then entered the "cat" command for it and it outputted a private key. Used the "ls -l" command to check the permissions for it. 
+
+
 
 <img width="679" height="667" alt="image" src="https://github.com/user-attachments/assets/889c2089-8984-487b-ad60-4261dfa71cfa" />
 
+
+I created a file where I can store the private key. To create it, I used the echo command, copied and pasted the private key then redirected it to sshkey.private/ As you can see on the next 2 screenshots, I ran ls and cat to confirm the file has been created with the private key stored in there. 
 
 
 
@@ -192,6 +197,14 @@ https://www.youtube.com/watch?v=n4tROT45ipU
 <img width="688" height="614" alt="image" src="https://github.com/user-attachments/assets/38a0f7e7-7fcd-4d3b-9b12-c710cdc3893d" />
 
 
+I used the private SSH key retrieved in the previous level to log in as the next user. But before I done that, I used the "chmod 400 sshkey.private" to restrict the file's permissions as SSH requires private keys to have strict permissions meaning only the owner can read them. 
+
+
+It will refuse a key that is "too open" or accessible by others. 
+
+Once I corrected the permissions, I executed the ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220.
+
+The "-i" flag specify's the identity file for authentication instead of a password.
 
 
 <img width="782" height="157" alt="image" src="https://github.com/user-attachments/assets/2be926fe-3677-4d47-9a25-8cc54faf9333" />
